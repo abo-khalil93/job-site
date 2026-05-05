@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="موقع بسيط للبحث عن فرص عمل مع فلاتر وروابط مباشرة لمنصات توظيف مجانية."
+    />
+    <title>شغلتي | بحث فرص العمل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" aria-label="رأس الصفحة">
+        <a class="brand" href="#" aria-label="شغلتي">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M12 17h24a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V22a5 5 0 0 1 5-5Z" />
+              <path d="M18 17v-3a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v3" />
+              <path d="M7 26h34" />
+              <path d="M22 25h4v4h-4z" />
+            </svg>
+          </span>
+          <span>شغلتي</span>
+        </a>
+        <nav class="top-actions" aria-label="روابط سريعة">
+          <a href="#results">النتائج</a>
+          <a href="#sources">مصادر البحث</a>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a6 6 0 1 0 6 6 8 8 0 0 1-6-6Z" />
+            </svg>
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="search-panel" aria-label="بحث فرص العمل">
+          <div class="search-visual" aria-hidden="true">
+            <svg viewBox="0 0 220 170" role="img">
+              <rect x="20" y="25" width="180" height="120" rx="14" />
+              <path d="M44 58h76M44 84h118M44 110h88" />
+              <circle cx="160" cy="62" r="22" />
+              <path d="m176 78 24 24" />
+              <path d="M76 144v16M144 144v16M61 160h98" />
+            </svg>
+          </div>
+
+          <div class="search-copy">
+            <p class="eyebrow">بحث سريع</p>
+            <h1>لاقِ فرصة العمل الأنسب لك</h1>
+          </div>
+
+          <form class="filters" id="jobFilters">
+            <label class="field field-large" for="keyword">
+              <span>المسمى أو المهارة</span>
+              <input id="keyword" name="keyword" type="search" placeholder="مثلاً: Frontend, محاسب, React" autocomplete="off" />
+            </label>
+
+            <label class="field" for="location">
+              <span>الموقع</span>
+              <input id="location" name="location" type="search" placeholder="عن بعد، دبي، دمشق..." autocomplete="off" />
+            </label>
+
+            <label class="field" for="type">
+              <span>نوع الدوام</span>
+              <select id="type" name="type">
+                <option value="all">الكل</option>
+                <option value="full-time">دوام كامل</option>
+                <option value="part-time">دوام جزئي</option>
+                <option value="contract">عقد</option>
+                <option value="internship">تدريب</option>
+              </select>
+            </label>
+
+            <label class="field" for="level">
+              <span>الخبرة</span>
+              <select id="level" name="level">
+                <option value="all">الكل</option>
+                <option value="junior">مبتدئ</option>
+                <option value="mid">متوسط</option>
+                <option value="senior">خبير</option>
+              </select>
+            </label>
+
+            <label class="field" for="salary">
+              <span>أقل راتب بالدولار</span>
+              <input id="salary" name="salary" type="number" min="0" step="100" placeholder="1000" />
+            </label>
+
+            <label class="toggle">
+              <input id="remoteOnly" name="remoteOnly" type="checkbox" />
+              <span>عن بعد فقط</span>
+            </label>
+
+            <button class="primary-button" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16.5 16.5 4 4" />
+              </svg>
+              بحث
+            </button>
+          </form>
+        </section>
+
+        <section class="toolbar" aria-label="أدوات النتائج">
+          <div>
+            <strong id="resultCount">0 فرصة</strong>
+            <span id="resultSummary">جاهز للبحث</span>
+          </div>
+          <label class="sort-field" for="sort">
+            <span>ترتيب</span>
+            <select id="sort">
+              <option value="recent">الأحدث</option>
+              <option value="salary">الراتب الأعلى</option>
+              <option value="match">الأقرب للبحث</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="layout">
+          <div class="results" id="results" aria-live="polite"></div>
+
+          <aside class="side-panel" id="sources" aria-label="مصادر خارجية">
+            <h2>مصادر البحث</h2>
+            <div class="source-links" id="sourceLinks"></div>
+            <div class="saved-box">
+              <h2>المحفوظة</h2>
+              <div id="savedJobs"></div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
